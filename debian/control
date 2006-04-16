@@ -1,0 +1,22 @@
+Source: x11proto-print
+Section: x11
+Priority: optional
+Maintainer: Drew Parsons <dparsons@debian.org>
+Build-Depends-Indep: debhelper (>= 5), dbs
+Standards-Version: 3.6.2
+
+Package: x11proto-print-dev
+Architecture: all
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Conflicts: libxp-dev (<<1:1)
+Pre-Depends: x11-common (>= 1:1.0)
+Description: X11 Printing extension (Xprint) wire protocol
+ This package provides the wire protocol for Xprint, 
+ the X11 printing  extension.
+ .
+ More information about X.Org can be found at:
+ <URL:http://xorg.freedesktop.org>
+ <URL:http://lists.freedesktop.org/mailman/listinfo/xorg>
+ .
+ This module can be found as the module 'proto/Print' at
+ :pserver:anoncvs@cvs.freedesktop.org:/cvs/xorg

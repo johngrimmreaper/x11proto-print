@@ -1,0 +1,5 @@
+x11proto-print (1.0.3-1) unstable; urgency=low
+
+  * Initial release for modular X11R7.
+
+ -- Drew Parsons <dparsons@debian.org>  Sun, 16 Apr 2006 15:43:16 +1000
