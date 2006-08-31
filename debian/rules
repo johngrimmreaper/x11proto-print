@@ -1,5 +1,5 @@
 #!/usr/bin/make -f
-# debian/rules for the Debian x11proto-render-dev package.
+# debian/rules for the Debian x11proto-print-dev package.
 # Copyright © 2004 Scott James Remnant <scott@netsplit.com>
 # Copyright © 2005 Daniel Stone <daniel@fooishbar.org>
 # Copyright © 2005 David Nusinow <dnusinow@debian.org>
@@ -9,16 +9,7 @@
 
 PACKAGE = x11proto-print-dev
 
-# use dbs to handle patches
-export TAR_DIR=printproto-1.0.3
-include /usr/share/dbs/dbs-build.mk
-
-# convenient way to set architecture specification strings
-# the ifeq condition is here to allow them to be overridden
-# from the command line
-ifeq (,$(DEB_BUILD_GNU_TYPE))
-    include /usr/share/dbs/dpkg-arch.mk
-endif
+include debian/xsfbs/xsfbs.mk
 
 CFLAGS = -Wall -g
 ifneq (,$(findstring noopt,$(DEB_BUILD_OPTIONS)))
@@ -41,14 +32,15 @@ endif
 
 
 build: build-stamp
-build-stamp: $(patched)
+build-stamp:
 	dh_testdir
 
-	cd $(BUILD_TREE) && \
-	./configure --prefix=/usr --mandir=\$${prefix}/share/man \
+	test -d obj-$(DEB_BUILD_GNU_TYPE) || mkdir obj-$(DEB_BUILD_GNU_TYPE)
+	cd obj-$(DEB_BUILD_GNU_TYPE) && \
+	../configure --prefix=/usr --mandir=\$${prefix}/share/man \
 	             --infodir=\$${prefix}/share/info --disable-shared \
 	             $(confflags) CFLAGS="$(CFLAGS)" 
-	cd $(BUILD_TREE) && $(MAKE)
+	cd obj-$(DEB_BUILD_GNU_TYPE) && $(MAKE)
 
 	touch build-stamp
 
@@ -57,15 +49,11 @@ clean:
 	dh_testroot
 	rm -f build-stamp
 
-	-$(MAKE) -C $(BUILD_TREE) clean
-
 	rm -f config.cache config.log config.status
 	rm -f */config.cache */config.log */config.status
 	rm -f conftest* */conftest*
 	rm -rf autom4te.cache */autom4te.cache
 	rm -rf obj-*
-
-	rm -rf $(STAMP_DIR) $(SOURCE_DIR)
 
 	dh_clean
 
@@ -75,7 +63,7 @@ install: build
 	dh_clean -k
 	dh_installdirs
 
-	cd $(BUILD_TREE) && $(MAKE) DESTDIR=$(CURDIR)/debian/tmp install
+	cd obj-$(DEB_BUILD_GNU_TYPE) && $(MAKE) DESTDIR=$(CURDIR)/debian/tmp install
 
 # Build architecture-independent files here.
 binary-indep: build install
@@ -84,14 +72,14 @@ binary-indep: build install
 
 	dh_installdocs
 	dh_installman
-	dh_install --sourcedir=debian/tmp
+	dh_install --sourcedir=debian/tmp --list-missing
 	dh_installchangelogs
 	dh_link
 	dh_strip
 	dh_compress
 	dh_fixperms
-	dh_shlibdeps
 	dh_installdeb
+	dh_shlibdeps
 	dh_gencontrol
 	dh_md5sums
 	dh_builddeb
