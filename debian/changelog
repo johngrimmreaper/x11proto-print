@@ -1,3 +1,14 @@
+x11proto-print (1.0.5-2) unstable; urgency=low
+
+  [ Julien Cristau ]
+  * Remove David and Andres from Uploaders.
+  * Drop obsolete Pre-Depends on x11-common.
+
+  [ Steve Langasek ]
+  * Mark x11proto-print-dev Multi-Arch: foreign
+
+ -- Steve Langasek <vorlon@debian.org>  Tue, 15 Nov 2011 11:44:18 -0800
+
 x11proto-print (1.0.5-1) unstable; urgency=low
 
   [ Brice Goglin ]
