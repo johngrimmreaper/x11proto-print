@@ -10,6 +10,7 @@ override_dh_auto_install:
 	dh_auto_install
 	mkdir -p debian/x11proto-print-dev/usr/share/pkgconfig
 	mv debian/x11proto-print-dev/usr/lib/*/pkgconfig/printproto.pc debian/x11proto-print-dev/usr/share/pkgconfig/
+	sed -i 's|^libdir=.*|libdir=$${prefix}/lib|' debian/x11proto-print-dev/usr/share/pkgconfig/printproto.pc
 	rmdir --ignore-fail-on-non-empty debian/x11proto-print-dev/usr/lib/*/pkgconfig
 	rmdir --ignore-fail-on-non-empty debian/x11proto-print-dev/usr/lib/*
 	rmdir --ignore-fail-on-non-empty debian/x11proto-print-dev/usr/lib

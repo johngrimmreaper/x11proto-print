@@ -5,8 +5,8 @@ x11proto-print (1.0.5-2ubuntu1~ppa5~noble1) noble; urgency=medium
   * Fix pkg-config installation path for the architecture-independent package.
   * Install architecture-independent pkg-config metadata under
     /usr/share/pkgconfig.
-
-
+  * Normalize generated pkg-config metadata so it does not embed the
+    build architecture triplet.
 
  -- Reaper <JohnGrimmReaper@disroot.org>  Sun, 14 Jun 2026 22:29:32 +0000
 
