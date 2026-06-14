@@ -1,12 +1,14 @@
 Source: x11proto-print
 Section: x11
 Priority: optional
-Maintainer: Debian X Strike Force <debian-x@lists.debian.org>
-Uploaders: Drew Parsons <dparsons@debian.org>, Cyril Brulebois <kibi@debian.org>
-Build-Depends: debhelper (>= 5)
-Standards-Version: 3.7.3
-Vcs-Git: git://git.debian.org/git/pkg-xorg/proto/x11proto-print
-Vcs-Browser: http://git.debian.org/?p=pkg-xorg/proto/x11proto-print.git
+Maintainer: Reaper <JohnGrimmReaper@disroot.org>
+Build-Depends:
+ debhelper-compat (= 13),
+ pkgconf,
+ xutils-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://www.x.org/
 
 Package: x11proto-print-dev
 Architecture: all

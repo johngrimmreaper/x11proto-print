@@ -1,3 +1,10 @@
+x11proto-print (1.0.5-2ubuntu1~ppa5~noble1) noble; urgency=medium
+
+  * Rebuild the legacy Xprint protocol headers for Ubuntu Noble.
+  * Modernize the Debian packaging for debhelper compat 13.
+
+ -- Reaper <JohnGrimmReaper@disroot.org>  Sun, 14 Jun 2026 22:29:32 +0000
+
 x11proto-print (1.0.5-2) unstable; urgency=low
 
   [ Julien Cristau ]
