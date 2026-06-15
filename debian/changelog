@@ -1,7 +1,8 @@
 x11proto-print (1.0.5-2ubuntu1~ppa5~noble1) noble; urgency=medium
 
   * Rebuild the legacy Xprint protocol headers for Ubuntu Noble.
-  * Modernize the Debian packaging for debhelper compat 13.
+  * Modernize the Debian packaging for debhelper compat 13 while keeping
+    the historical source package format.
   * Fix pkg-config installation path for the architecture-independent package.
   * Install architecture-independent pkg-config metadata under
     /usr/share/pkgconfig.
